@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package todo;
+
+service TodoService {
+  rpc GetTodos (Empty) returns (TodoList);
+}
+
+message Empty {}
+
+message Todo {
+  int32 id = 1;
+  string title = 2;
+  int32 user_id = 3;
+  string user_name = 4;
+}
+
+message TodoList {
+  repeated Todo todos = 1;
+}
